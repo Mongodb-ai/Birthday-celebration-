@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Khushuuu! 🎂❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #3b132a 0%, #1a0714 55%, #0b0208 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      padding: 20px 12px;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.75;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.85; }
+      100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+    }
+
+    #intro-screen {
+      z-index: 10;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      max-width: 450px;
+      padding: 32px 24px;
+      background: rgba(255, 192, 203, 0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 182, 193, 0.25);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .intro-text {
+      font-size: 1.2rem;
+      color: #ffe4ec;
+      line-height: 1.5;
+    }
+
+    .gift-btn {
+      background: linear-gradient(45deg, #d48c70, #ff5e8e, #f6c094);
+      background-size: 200% 200%;
+      border: none;
+      padding: 18px 34px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #fff;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 94, 142, 0.8);
+      animation: pulse 1.5s infinite;
+      transition: transform 0.2s;
+    }
+
+    .gift-btn:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 94, 142, 0.7); }
+      50% { transform: scale(1.06); box-shadow: 0 0 38px rgba(246, 192, 148, 1); }
+      100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 94, 142, 0.7); }
+    }
+
+    #celebration-screen {
+      display: none;
+      z-index: 10;
+      width: 100%;
+      max-width: 620px;
+      background: linear-gradient(145deg, rgba(255, 228, 235, 0.14), rgba(180, 90, 120, 0.12));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(246, 192, 148, 0.45);
+      border-radius: 28px;
+      padding: 32px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 25px rgba(255, 192, 203, 0.15);
+      animation: popIn 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.6) translateY(30px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .main-title {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: bold;
+      font-size: 3.1rem;
+      line-height: 1.15;
+      background: linear-gradient(to right, #f9d49b, #fff0d6, #e8a87c, #f9d49b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(249, 212, 155, 0.4));
+      margin-bottom: 8px;
+    }
+
+    .sub-title {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 1.55rem;
+      color: #ffb6c1;
+      margin-bottom: 18px;
+    }
+
+    .divider {
+      color: #f9d49b;
+      font-size: 0.9rem;
+      margin: 10px 0;
+      letter-spacing: 4px;
+    }
+
+    .message-body p {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #fff5f8;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .love-closing {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: bold;
+      font-size: 1.65rem;
+      line-height: 1.35;
+      color: #ffd59e;
+      margin-top: 16px;
+      margin-bottom: 18px;
+      text-shadow: 0 0 15px rgba(255, 182, 193, 0.5);
+    }
+
+    .cake-emoji {
+      font-size: 2.6rem;
+      margin-bottom: 14px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .action-btn {
+      background: linear-gradient(45deg, #c97b63, #e6678c);
+      border: 1px solid rgba(255, 224, 195, 0.5);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(230, 103, 140, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .action-btn:active {
+      transform: scale(0.95);
+    }
+
+    @media (max-width: 480px) {
+      .main-title { font-size: 2.4rem; }
+      .sub-title { font-size: 1.35rem; }
+      .love-closing { font-size: 1.4rem; }
+      .message-body p { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fireworksCanvas"></canvas>
+  <div class="floating-hearts" id="heartsContainer"></div>
+
+  <div id="intro-screen">
+    <div style="font-size: 3rem;">🎁✨</div>
+    <p class="intro-text">Hey <b>Khushuuu</b> ❤️<br>Tumhare special day ke liye ek chhota sa surprise hai...</p>
+    <button class="gift-btn" onclick="startSurprise()">Tap to Open Surprise 🎉</button>
+  </div>
+
+  <div id="celebration-screen">
+    <div class="cake-emoji">🎂🕯️🎈</div>
+    <h1 class="main-title">Happy Birthday<br>Khushuuu</h1>
+    <div class="sub-title">Wishing you the happiest birthday, Babeeee! ❤️</div>
+
+    <div class="divider">• ♥ •</div>
+
+    <div class="message-body">
+      <p>
+        You're the person who made my life so happy.<br>
+        We've been together for 2+ years now, and so many things have happened.<br>
+        But the only thing that matters is that we're still together 💕<br>
+        and I never want to lose you.
+      </p>
+
+      <div class="divider">• ♥ •</div>
+
+      <p>
+        I know sometimes I make you sad by saying things that aren't good,<br>
+        and I'm really sorry for that. I feel so bad after saying all that,<br>
+        because I can't stay away from you 🥺.
+      </p>
+
+      <div class="divider">• ♥ •</div>
+
+      <p>
+        Please take care of your health. You've gone through so much,<br>
+        but don't worry, everything is going to be fine.<br>
+        Just take care of yourself, I'm always with you ❤️.
+      </p>
+
+      <div class="divider">• ♥ •</div>
+
+      <p>
+        We'll definitely meet next year,<br>
+        and that meeting is going to be the greatest part of our life 💞.
+      </p>
+    </div>
+
+    <div class="love-closing">
+      Khushuuuu, I love you, I love you,<br>
+      I love you soooooooooo much! ❤️
+    </div>
+
+    <div class="controls">
+      <button class="action-btn" onclick="launchMultipleFireworks()">🎆 Aur Patakhe Chalao</button>
+      <button class="action-btn" onclick="playHappyBirthdaySong()">🎵 Play Birthday Tune</button>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    let audioCtx;
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playFireworkSound() {
+      initAudio();
+      const bufferSize = audioCtx.sampleRate * 1.1;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.22));
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(850, audioCtx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(90, audioCtx.currentTime + 1.0);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.65, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 1.0);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start();
+    }
+
+    function playHappyBirthdaySong() {
+      initAudio();
+      const notes = [
+        { f: 261.63, d: 0.3 }, { f: 261.63, d: 0.3 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 1.0 },
+        { f: 261.63, d: 0.3 }, { f: 261.63, d: 0.3 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.0 },
+        { f: 261.63, d: 0.3 }, { f: 261.63, d: 0.3 }, { f: 523.25, d: 0.6 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 0.6 }, { f: 293.66, d: 1.0 },
+        { f: 466.16, d: 0.3 }, { f: 466.16, d: 0.3 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.2 }
+      ];
+
+      let time = audioCtx.currentTime + 0.1;
+      notes.forEach(note => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(note.f, time);
+
+        gain.gain.setValueAtTime(0.18, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + note.d);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(time);
+        osc.stop(time + note.d);
+        time += note.d + 0.05;
+      });
+    }
+
+    let particles = [];
+    const colors = ['#ffb6c1', '#ffd700', '#ff5e8e', '#f9d49b', '#ff9a9e', '#ffffff', '#ff7eb3'];
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.015 + 0.015;
+        this.gravity = 0.05;
+      }
+
+      update() {
+        this.vx *= 0.98;
+        this.vy *= 0.98;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function createFirework(x, y) {
+      playFireworkSound();
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 65; i++) {
+        particles.push(new Particle(x, y, color));
+      }
+    }
+
+    function launchMultipleFireworks() {
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const x = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
+          const y = Math.random() * (canvas.height * 0.45) + canvas.height * 0.08;
+          createFirework(x, y);
+        }, i * 380);
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, index) => {
+        p.update();
+        p.draw();
+        if (p.alpha <= 0) particles.splice(index, 1);
+      });
+      requestAnimationFrame(animate);
+    }
+
+    function createHearts() {
+      const container = document.getElementById('heartsContainer');
+      const heartIcons = ['❤️', '💕', '💖', '✨', '🌸'];
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+        heart.style.fontSize = (Math.random() * 14 + 14) + 'px';
+        container.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+      }, 450);
+    }
+
+    function startSurprise() {
+      document.getElementById('intro-screen').style.display = 'none';
+      document.getElementById('celebration-screen').style.display = 'block';
+      animate();
+      createHearts();
+      launchMultipleFireworks();
+      setTimeout(playHappyBirthdaySong, 800);
+
+      setInterval(() => {
+        const x = Math.random() * (canvas.width * 0.8) + canvas.width * 0.1;
+        const y = Math.random() * (canvas.height * 0.45) + canvas.height * 0.08;
+        createFirework(x, y);
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
